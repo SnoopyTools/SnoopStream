@@ -137,8 +137,11 @@ final class TTMLParser: NSObject, XMLParserDelegate {
         if s.hasSuffix("f") { return Double(s.dropLast()).map { $0 / frameRate } }
         let parts = s.split(separator: ":").map(String.init)
         if parts.count == 4 {
-            let base = (Double(parts[0]) ?? 0) * 3600 + (Double(parts[1]) ?? 0) * 60 + (Double(parts[2]) ?? 0)
-            return base + (Double(parts[3]) ?? 0) / frameRate
+            let h: Double = Double(parts[0]) ?? 0
+            let m: Double = Double(parts[1]) ?? 0
+            let sec: Double = Double(parts[2]) ?? 0
+            let frames: Double = Double(parts[3]) ?? 0
+            return h * 3600 + m * 60 + sec + frames / frameRate
         }
         return Subtitles.clock(s)
     }
